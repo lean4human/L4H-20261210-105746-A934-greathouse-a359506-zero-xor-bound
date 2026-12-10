@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The starting value $n$ and all sequence entries are nonnegative integers.",
+      "id": "natural-start-and-universal-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ m : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consider the strictly increasing sequences $n=b_1<\\cdots<b_t=m$",
+      "id": "finite-increasing-list-and-endpoints",
+      "lean_fragment": "def GreathouseA359506Target.HasZeroXorSequence (n m : ℕ) : Prop :=\n  ∃ bs : List ℕ,\n    bs.Pairwise (· < ·) ∧\n      bs ≠ [] ∧\n      bs.headD 0 = n ∧\n      bs.getLastD 0 = m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $b_1\\oplus\\cdots\\oplus b_t=0$. Show that the set of possible endpoints",
+      "id": "bitwise-xor-zero",
+      "lean_fragment": "      bs.getLastD 0 = m ∧\n      List.foldr (fun a b => a ^^^ b) 0 bs = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the set of possible endpoints $m$ has a least element $a(n)$",
+      "id": "attained-global-minimum",
+      "lean_fragment": "def GreathouseA359506Target.IsLeastEnder (n m : ℕ) : Prop :=\n  GreathouseA359506Target.HasZeroXorSequence n m ∧\n    ∀ m' : ℕ, GreathouseA359506Target.HasZeroXorSequence n m' → m ≤ m'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a least element $a(n)$ and that $a(n)\\le \\frac{5(n+1)}{3}$.",
+      "id": "positive-five-thirds-upper-bound",
+      "lean_fragment": "  ∀ n : ℕ, ∃ m : ℕ,\n    GreathouseA359506Target.IsLeastEnder n m ∧ 3 * m ≤ 5 * (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
+  "reading": {
+    "en": {
+      "contribution": "The formalization expresses sequence eligibility with nonempty Mathlib lists, states attainment and global minimality of the endpoint explicitly, and clears the positive denominator in the upper bound.",
+      "credit": "Peter Kagey created OEIS A359506. Charles R. Greathouse IV proposed the five-thirds bound there on 12 January 2023. The fixed positive Lean result is credited to TrureTuring.",
+      "motivation": "A359506 assigns each starting value the earliest possible end of an increasing zero-XOR sequence. The conjecture asks for one explicit linear upper bound valid for every starting value.",
+      "statement": "For each $n$, consider the strictly increasing sequences $n=b_1<\\cdots<b_t=m$ with $b_1\\oplus\\cdots\\oplus b_t=0$. Show that the set of possible endpoints $m$ has a least element $a(n)$ and that $a(n)\\le \\frac{5(n+1)}{3}$.",
+      "title": "Greathouse’s five-thirds bound conjecture for OEIS A359506"
+    },
+    "zh": {
+      "contribution": "形式化用有限非空的 Mathlib 列表描述候选数列，明确要求末项可达到并在全部候选中最小，再乘正数三将上界写成自然数不等式。",
+      "credit": "Peter Kagey 创建 OEIS A359506 条目。Charles R. Greathouse IV 于 2023 年 1 月 12 日在该条目提出三分之五上界。固定版本的 Lean 正向证明归功于 TrureTuring。",
+      "motivation": "OEIS A359506 为每个起始值定义严格递增零异或数列的最早可能末项。猜想给出对所有起始值统一适用的显式线性上界。",
+      "statement": "对每个 $n$，考虑满足 $b_1\\oplus\\cdots\\oplus b_t=0$ 的严格递增数列 $n=b_1<\\cdots<b_t=m$。证明所有可能的末项 $m$ 中存在最小值 $a(n)$，且 $a(n)\\le \\frac{5(n+1)}{3}$。",
+      "title": "Greathouse 关于 OEIS A359506 的三分之五上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105746-A934-greathouse-a359506-zero-xor-bound",
+  "review_scope": {
+    "boundary_cases": "The source table starts at n = 0 and shows the singleton [0] with a(0) = 0. At any nonnegative start a singleton is allowed by the list order condition, and the singleton has XOR zero precisely at n = 0. Nonemptiness rules out default-generated endpoints.",
+    "correspondence": {
+      "conclusion": "For every natural start there is an attained globally smallest endpoint m, and that endpoint satisfies 3*m <= 5*(n+1).",
+      "correspondence": "The README and both site languages use the source definition of a(n). The source and Lean inequalities agree because multiplying the rational inequality by positive three preserves order and natural arithmetic represents the resulting integer comparison.",
+      "definitions": "A candidate is a nonempty finite list of natural numbers in strict ascending order, starting at n and ending at m, with bitwise XOR zero. Its least endpoint is an attained candidate endpoint at most every other candidate endpoint.",
+      "hypotheses": "The start and entries are nonnegative integers. Candidate length is any positive finite integer. The target quantifies over all natural starts with no extra premise. The candidate relation tests increasing order and XOR zero.",
+      "reviewer": "site-review-1wKRZ-_qcmNcFrgLOfr4Y8oJYJhApC6NT0-YPcgqwHc",
+      "scope": "The registered proposition is the bound in the third sentence of the 12 January 2023 FORMULA entry, together with the definitions and attainment implicit in a(n). The neighboring lower bound, multiple-of-four formula, bijection, inverse and cross-referenced OEIS entries are separate.",
+      "source_statement": "OEIS A359506 revision 41, FORMULA (%F), records Greathouse’s conjecture that a(n) <= 5(n+1)/3. NAME, COMMENTS and OFFSET fix the underlying sequence and index domain."
+    },
+    "dependencies": "The target imports Mathlib, relying on natural-number order and bitwise XOR, finite lists, List.Pairwise, headD, getLastD and foldr. The target statement is independent of the upstream proof and the separate OEIS bijection.",
+    "domains": "The source OFFSET starts at zero and COMMENTS give the domain as nonnegative integers. Nat also suffices for all entries and endpoints because the strictly increasing sequence starts at a nonnegative n.",
+    "nonvacuity": "The source table shows attained endpoints at n = 0 and n = 1. The goal has the form forall n, exists m and expressly requires an eligible list for its chosen endpoint. The universal minimality comparison ranges over all eligible endpoints.",
+    "preparer": "site-publication-ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
+    "reviewer": "site-review-1wKRZ-_qcmNcFrgLOfr4Y8oJYJhApC6NT0-YPcgqwHc",
+    "source_sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865",
+    "target_digest": "e891c21021251910fe416c1487d3bcd469c42a4bf3dc5621de24213c20517f36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles R. Greathouse IV"
+    ],
+    "locator": "OEIS A359506, revision 41 (1 December 2024), FORMULA (%F), “Conjecture: a(n) <= 5(n+1)/3.” See NAME (%N), COMMENTS (%C), and OFFSET (%O) for the sequence and its domain.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey defined the sequence. Charles R. Greathouse IV proposed the bound on 12 January 2023. TrureTuring proves existence, global minimality, and the stated inequality for all nonnegative indices in D5.S3.Arith.Additive.GreathouseA359506XorBound.result.",
+    "revision": "ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
+    "sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865"
+  },
+  "source_digest": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865",
+  "sources": {
+    "README.md": {
+      "sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef GreathouseA359506Target.HasZeroXorSequence (n m : ℕ) : Prop :=\n  ∃ bs : List ℕ,\n    bs.Pairwise (· < ·) ∧\n      bs ≠ [] ∧\n      bs.headD 0 = n ∧\n      bs.getLastD 0 = m ∧\n      List.foldr (fun a b => a ^^^ b) 0 bs = 0\n\ndef GreathouseA359506Target.IsLeastEnder (n m : ℕ) : Prop :=\n  GreathouseA359506Target.HasZeroXorSequence n m ∧\n    ∀ m' : ℕ, GreathouseA359506Target.HasZeroXorSequence n m' → m ≤ m'\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ m : ℕ,\n    GreathouseA359506Target.IsLeastEnder n m ∧ 3 * m ≤ 5 * (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "e891c21021251910fe416c1487d3bcd469c42a4bf3dc5621de24213c20517f36"
+  },
+  "target_id": "proposition"
+}
