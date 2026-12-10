@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105746-A934-greathouse-a359506-zero-xor-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n$, consider the strictly increasing sequences $n=b_1<\\cdots<b_t=m$ with $b_1\\oplus\\cdots\\oplus b_t=0$. Show that the set of possible endpoints $m$ has a least element $a(n)$ and that $a(n)\\le \\frac{5(n+1)}{3}$.",
+          "title": "Greathouse’s five-thirds bound conjecture for OEIS A359506",
+          "value": "This gives a uniform linear bound on how far a strictly increasing sequence must extend from its prescribed first term to have bitwise XOR zero."
+        },
+        "zh": {
+          "statement": "对每个 $n$，考虑满足 $b_1\\oplus\\cdots\\oplus b_t=0$ 的严格递增数列 $n=b_1<\\cdots<b_t=m$。证明所有可能的末项 $m$ 中存在最小值 $a(n)$，且 $a(n)\\le \\frac{5(n+1)}{3}$。",
+          "title": "Greathouse 关于 OEIS A359506 的三分之五上界猜想",
+          "value": "这条上界统一控制了严格递增数列从指定首项延伸多远即可使各项的按位异或为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles R. Greathouse IV"
+        ],
+        "locator": "OEIS A359506, revision 41 (1 December 2024), FORMULA (%F), “Conjecture: a(n) <= 5(n+1)/3.” See NAME (%N), COMMENTS (%C), and OFFSET (%O) for the sequence and its domain.",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey defined the sequence. Charles R. Greathouse IV proposed the bound on 12 January 2023. TrureTuring proves existence, global minimality, and the stated inequality for all nonnegative indices in D5.S3.Arith.Additive.GreathouseA359506XorBound.result.",
+        "revision": "ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
+        "sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865"
+      },
+      "state": "preparing",
+      "target_digest": "e891c21021251910fe416c1487d3bcd469c42a4bf3dc5621de24213c20517f36"
+    }
+  }
 }
