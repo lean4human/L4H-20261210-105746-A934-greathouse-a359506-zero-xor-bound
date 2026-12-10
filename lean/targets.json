@@ -24,6 +24,30 @@
           "value": "这条上界统一控制了严格递增数列从指定首项延伸多远即可使各项的按位异或为零。"
         }
       },
+      "review": {
+        "boundary_cases": "The source table starts at n = 0 and shows the singleton [0] with a(0) = 0. At any nonnegative start a singleton is allowed by the list order condition, and the singleton has XOR zero precisely at n = 0. Nonemptiness rules out default-generated endpoints.",
+        "correspondence": {
+          "conclusion": "For every natural start there is an attained globally smallest endpoint m, and that endpoint satisfies 3*m <= 5*(n+1).",
+          "correspondence": "The README and both site languages use the source definition of a(n). The source and Lean inequalities agree because multiplying the rational inequality by positive three preserves order and natural arithmetic represents the resulting integer comparison.",
+          "definitions": "A candidate is a nonempty finite list of natural numbers in strict ascending order, starting at n and ending at m, with bitwise XOR zero. Its least endpoint is an attained candidate endpoint at most every other candidate endpoint.",
+          "hypotheses": "The start and entries are nonnegative integers. Candidate length is any positive finite integer. The target quantifies over all natural starts with no extra premise. The candidate relation tests increasing order and XOR zero.",
+          "reviewer": "site-review-1wKRZ-_qcmNcFrgLOfr4Y8oJYJhApC6NT0-YPcgqwHc",
+          "scope": "The registered proposition is the bound in the third sentence of the 12 January 2023 FORMULA entry, together with the definitions and attainment implicit in a(n). The neighboring lower bound, multiple-of-four formula, bijection, inverse and cross-referenced OEIS entries are separate.",
+          "source_statement": "OEIS A359506 revision 41, FORMULA (%F), records Greathouse’s conjecture that a(n) <= 5(n+1)/3. NAME, COMMENTS and OFFSET fix the underlying sequence and index domain."
+        },
+        "dependencies": "The target imports Mathlib, relying on natural-number order and bitwise XOR, finite lists, List.Pairwise, headD, getLastD and foldr. The target statement is independent of the upstream proof and the separate OEIS bijection.",
+        "domains": "The source OFFSET starts at zero and COMMENTS give the domain as nonnegative integers. Nat also suffices for all entries and endpoints because the strictly increasing sequence starts at a nonnegative n.",
+        "evidence": {
+          "audit_sha256": "172d0ba7f2430a1fa9fd17500d6c9c00fbcc752e8809041cde6e2f08804aad97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c7af1e6515caaec50765caf53cebb27f9b83b51d30bcfada6ccb1edec6b3459"
+        },
+        "nonvacuity": "The source table shows attained endpoints at n = 0 and n = 1. The goal has the form forall n, exists m and expressly requires an eligible list for its chosen endpoint. The universal minimality comparison ranges over all eligible endpoints.",
+        "preparer": "site-publication-ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
+        "reviewer": "site-review-1wKRZ-_qcmNcFrgLOfr4Y8oJYJhApC6NT0-YPcgqwHc",
+        "source_sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865",
+        "target_digest": "e891c21021251910fe416c1487d3bcd469c42a4bf3dc5621de24213c20517f36"
+      },
       "source": {
         "authors": [
           "Charles R. Greathouse IV"
@@ -34,7 +58,7 @@
         "revision": "ab4508ba7dfde9f5cd8317f980d9ea9d1324dfd8",
         "sha256": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e891c21021251910fe416c1487d3bcd469c42a4bf3dc5621de24213c20517f36"
     }
   }
