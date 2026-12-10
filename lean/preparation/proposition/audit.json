@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal binder includes n = 0, which the source explicitly represents with singleton sequence [0] and endpoint zero.",
+      "clause": "natural-start-and-universal-quantifier",
+      "conclusion": "Every index in the source domain is covered by the subsequent least-endpoint existence and upper bound.",
+      "definitions": "OFFSET starts at zero, COMMENTS identifies the nonnegative domain, and the README restricts the start and sequence entries to nonnegative integers.",
+      "dependencies": "Lean Nat represents exactly the nonnegative integers with their ordinary order, including the zero index used by the source.",
+      "hypotheses": "There is no positive-start hypothesis. The strict-order and XOR requirements are internal to the endpoint-eligibility relation.",
+      "nonvacuity": "The source table exhibits the concrete indices zero and one. For each index the target requires a witness outside any conditional antecedent.",
+      "quantifiers": "The unqualified bound applies to every sequence index n. The target uses a universal natural-number binder and then an existential natural-number endpoint depending on n.",
+      "scope_and_credit": "OEIS A359506 is Peter Kagey’s entry. The universal upper bound is the conjecture in Greathouse’s contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has no adjacent inequalities to satisfy, so [0] agrees with the source example. The empty list fails bs ≠ [] even when both endpoint defaults are zero.",
+      "clause": "finite-increasing-list-and-endpoints",
+      "conclusion": "An eligible witness has the prescribed start and end and strictly increases between every pair of entries in sequence order.",
+      "definitions": "List.Pairwise with the strict natural order expresses the displayed increasing chain. The head and last of the nonempty list give the first entry n and last entry m.",
+      "dependencies": "List gives finiteness. Pairwise supplies strict order, and headD and getLastD pick genuine entries under the explicit nonempty condition.",
+      "hypotheses": "The list is nonempty and all entries are natural numbers. No bound or fixed value is imposed on its positive length.",
+      "nonvacuity": "The source supplies the list [0] for n = m = 0 and the distinct-endpoint list [1,2,3] for n = 1 and m = 3.",
+      "quantifiers": "For each n and proposed endpoint m, the predicate asks for a finite natural-number list of any positive length, with a separate witness allowed for each pair.",
+      "scope_and_credit": "This is the admissible sequence defining Peter Kagey’s A359506, as specified in NAME (%N) and the zero-XOR terminology in COMMENTS (%C).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity element in the fold gives XOR zero on the singleton [0]. Empty lists are excluded separately despite having the empty-fold value zero.",
+      "clause": "bitwise-xor-zero",
+      "conclusion": "Every counted endpoint has a list witness whose full bitwise XOR equals zero, matching the defining equality in NAME.",
+      "definitions": "COMMENTS identifies XOR as bitwise XOR. The natural-number operator ^^^ is folded over the list with identity zero, and the result must equal zero.",
+      "dependencies": "Natural bitwise XOR is associative and has identity zero. The right-fold parenthesization therefore implements the source’s unparenthesized finite XOR.",
+      "hypotheses": "Eligibility requires the XOR equality in addition to the independent order, endpoint and nonemptiness conditions.",
+      "nonvacuity": "The source table gives both the one-term zero-XOR list [0] and the three-term list [1,2,3] with XOR zero.",
+      "quantifiers": "The XOR constraint applies to the entire candidate list witnessed for each eligible endpoint and for each start.",
+      "scope_and_credit": "The XOR rule is part of the source definition of A359506, and the separate upper bound is Greathouse’s contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the source table gives the attained endpoint zero. The natural order ensures no endpoint can be smaller.",
+      "clause": "attained-global-minimum",
+      "conclusion": "The explicit witness is an attained global minimum, so the m used in the bound is the value called a(n) by the source.",
+      "definitions": "IsLeastEnder combines membership in the set of possible endpoints with the inequality m ≤ m′ for every member of that set.",
+      "dependencies": "Global minimality uses the ordinary natural-number order and the full HasZeroXorSequence relation, without a truncated list or endpoint range.",
+      "hypotheses": "The implication in the comparison restricts m′ only by endpoint eligibility. The chosen m must independently be eligible.",
+      "nonvacuity": "The initial conjunct demands a list attaining m. The comparison alone would permit an empty candidate set, so the target expressly requires attainment.",
+      "quantifiers": "A chosen endpoint m has an eligible list and is compared with every natural endpoint m′ admitting any eligible list at the same n.",
+      "scope_and_credit": "A359506 NAME and COMMENTS define the least possible endpoint. The explicit existence condition makes that part of the source setup precise in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in the weak bound. The source table gives n = 2 and a(2) = 5, which yields equality 15 = 15. The n = 0 case remains included.",
+      "clause": "positive-five-thirds-upper-bound",
+      "conclusion": "With m equal to a(n), scaling both sides of the source upper bound by positive three preserves the weak inequality and gives the exact Lean conclusion.",
+      "definitions": "The source expression is five times n plus one in parentheses, divided by three. Lean uses the equivalent comparison 3*m ≤ 5*(n+1).",
+      "dependencies": "The target uses natural multiplication and order after clearing the positive denominator. In the source expression the comparison is with a rational upper bound.",
+      "hypotheses": "The source conjecture imposes no further restriction on n. The conditions n > 1 and n > 0 belong to the two preceding FORMULA sentences.",
+      "nonvacuity": "At n = 0 and n = 2 the original entry supplies attained endpoints. The Lean assertion requires both attainment and the inequality at every natural start.",
+      "quantifiers": "For each n, the bound holds on the very same witness m that meets IsLeastEnder in the preceding conjunct.",
+      "scope_and_credit": "Greathouse’s 12 January 2023 FORMULA conjecture is the upper bound. TrureTuring’s fixed theorem proves its positive direction with existence and global minimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c7af1e6515caaec50765caf53cebb27f9b83b51d30bcfada6ccb1edec6b3459",
+  "repository": "lean4human/L4H-20261210-105746-A934-greathouse-a359506-zero-xor-bound",
+  "reviewer_operation": "site-review-1wKRZ-_qcmNcFrgLOfr4Y8oJYJhApC6NT0-YPcgqwHc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third sentence of Greathouse’s FORMULA contribution in OEIS A359506 revision 41 states the complete upper-bound conjecture. NAME and COMMENTS supply the nonempty strictly increasing sequence with prescribed endpoints and zero bitwise XOR, and define a(n) as its least possible endpoint. The zero OFFSET, COMMENTS and the singleton example specify the nonnegative index domain. The frozen target keeps the complete index range, explicitly requires attainment and comparison with every eligible endpoint, and bounds that same minimum after multiplication by positive three. The other FORMULA sentences, the linked bijection and inverse result, and the neighboring OEIS entries are outside the registered upper-bound proposition.",
+  "source_digest": "83ee729cf634732b230874b12f553f64dffb70f1b89b50b9b4ae97feb8e9c865",
+  "target_id": "proposition"
+}
